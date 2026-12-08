@@ -2,6 +2,11 @@
 <resources>
     <string name="app_name">Lifeline</string>
 
+    <string name="category_sleep">Sleep</string>
+    <string name="category_food">Food</string>
+    <string name="category_workout">Workout</string>
+    <string name="category_study">Study</string>
+
     <string name="nav_today">Today</string>
     <string name="nav_history">History</string>
     <string name="nav_stats">Statistics</string>

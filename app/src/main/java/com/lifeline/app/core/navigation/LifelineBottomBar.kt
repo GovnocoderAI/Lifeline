@@ -13,7 +13,7 @@ import androidx.navigation.NavDestination
 fun LifelineBottomBar(
     currentDestination: NavDestination?,
     onNavigate: (TopLevelDestination) -> Unit,
-    modifier: Modifier = Modifier,
+    modifier: Modifier = Modifier
 ) {
     NavigationBar(modifier = modifier) {
         TopLevelDestination.entries.forEach { destination ->
@@ -23,10 +23,10 @@ fun LifelineBottomBar(
                 icon = {
                     Icon(
                         imageVector = destination.icon,
-                        contentDescription = null,
+                        contentDescription = null
                     )
                 },
-                label = { Text(stringResource(destination.labelRes)) },
+                label = { Text(stringResource(destination.labelRes)) }
             )
         }
     }

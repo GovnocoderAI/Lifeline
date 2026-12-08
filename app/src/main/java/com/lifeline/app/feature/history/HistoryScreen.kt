@@ -14,6 +14,6 @@ fun HistoryScreen(modifier: Modifier = Modifier) {
         icon = Icons.Filled.DateRange,
         title = stringResource(R.string.history_empty_title),
         message = stringResource(R.string.history_empty_message),
-        modifier = modifier,
+        modifier = modifier
     )
 }

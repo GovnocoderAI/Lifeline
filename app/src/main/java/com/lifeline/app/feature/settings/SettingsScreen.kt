@@ -14,6 +14,6 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
         icon = Icons.Filled.Settings,
         title = stringResource(R.string.settings_empty_title),
         message = stringResource(R.string.settings_empty_message),
-        modifier = modifier,
+        modifier = modifier
     )
 }

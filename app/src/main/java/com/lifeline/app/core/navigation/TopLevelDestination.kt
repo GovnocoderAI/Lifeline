@@ -16,11 +16,11 @@ import com.lifeline.app.R
 enum class TopLevelDestination(
     val route: Any,
     @StringRes val labelRes: Int,
-    val icon: ImageVector,
+    val icon: ImageVector
 ) {
     TODAY(TodayRoute, R.string.nav_today, Icons.Filled.Home),
     HISTORY(HistoryRoute, R.string.nav_history, Icons.Filled.DateRange),
     STATS(StatsRoute, R.string.nav_stats, Icons.Filled.Star),
     PLANS(PlansRoute, R.string.nav_plans, Icons.AutoMirrored.Filled.List),
-    SETTINGS(SettingsRoute, R.string.nav_settings, Icons.Filled.Settings),
+    SETTINGS(SettingsRoute, R.string.nav_settings, Icons.Filled.Settings)
 }

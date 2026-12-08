@@ -14,6 +14,6 @@ fun StatsScreen(modifier: Modifier = Modifier) {
         icon = Icons.Filled.Star,
         title = stringResource(R.string.stats_empty_title),
         message = stringResource(R.string.stats_empty_message),
-        modifier = modifier,
+        modifier = modifier
     )
 }

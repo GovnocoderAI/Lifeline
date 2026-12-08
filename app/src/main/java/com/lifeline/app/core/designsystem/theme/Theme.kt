@@ -18,7 +18,7 @@ private val LightColorScheme =
         onPrimaryContainer = LifelineGreenDark,
         secondary = CategoryStudy,
         background = SurfaceLight,
-        surface = SurfaceLight,
+        surface = SurfaceLight
     )
 
 private val DarkColorScheme =
@@ -29,7 +29,7 @@ private val DarkColorScheme =
         onPrimaryContainer = LifelineGreenContainer,
         secondary = CategoryStudy,
         background = SurfaceDark,
-        surface = SurfaceDark,
+        surface = SurfaceDark
     )
 
 /**
@@ -40,7 +40,7 @@ private val DarkColorScheme =
 fun LifelineTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     dynamicColor: Boolean = true,
-    content: @Composable () -> Unit,
+    content: @Composable () -> Unit
 ) {
     val colorScheme =
         when {
@@ -57,6 +57,6 @@ fun LifelineTheme(
         colorScheme = colorScheme,
         typography = LifelineTypography,
         shapes = LifelineShapes,
-        content = content,
+        content = content
     )
 }

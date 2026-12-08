@@ -28,34 +28,34 @@ fun EmptyState(
     icon: ImageVector,
     title: String,
     message: String,
-    modifier: Modifier = Modifier,
+    modifier: Modifier = Modifier
 ) {
     Column(
         modifier =
-            modifier
-                .fillMaxSize()
-                .padding(Spacing.lg),
+        modifier
+            .fillMaxSize()
+            .padding(Spacing.lg),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
+        verticalArrangement = Arrangement.Center
     ) {
         Icon(
             imageVector = icon,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.size(56.dp),
+            modifier = Modifier.size(56.dp)
         )
         Text(
             text = title,
             style = MaterialTheme.typography.titleLarge,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = Spacing.md),
+            modifier = Modifier.padding(top = Spacing.md)
         )
         Text(
             text = message,
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = Spacing.sm),
+            modifier = Modifier.padding(top = Spacing.sm)
         )
     }
 }
@@ -67,7 +67,7 @@ private fun EmptyStatePreview() {
         EmptyState(
             icon = Icons.Filled.Home,
             title = "Nothing here yet",
-            message = "Start your first activity to fill this space.",
+            message = "Start your first activity to fill this space."
         )
     }
 }

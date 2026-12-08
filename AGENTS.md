@@ -93,12 +93,29 @@ Requirements: JDK 17+ (21 used here), Android SDK platform 35, build-tools 35.0.
 - Follow the existing package structure; new screens get a `feature/<name>` package.
 - Keep `PROGRESS.md` current. Commit after every phase with a Conventional Commit.
 
+## Data layer
+
+- Room 2.6.1 via KSP; schemas are exported to `app/schemas` and committed. When the schema
+  changes, bump `version` and add a migration (no destructive fallback).
+- Entities live in `data/local/entity`, DAOs in `data/local/dao`.
+- `Converters` handle `Instant`, `LocalDate`, `LocalTime` and persisted enums. Rich
+  payloads (activity details, tags, checklists) are stored as JSON strings built with
+  `LifelineJson` in the mappers.
+- `data/mapper` converts entities to/from domain models so no Room types leak upward.
+- Repository implementations live in `data/repository` and are bound in
+  `di/RepositoryModule`. DAOs and the database are provided in `di/DatabaseModule`.
+- Default categories are seeded on first launch by `data/seed/CategorySeeder` (names come
+  from `strings.xml`), triggered from `LifelineApplication` on an application scope.
+- DAO/repository tests run on the JVM with Robolectric and an in-memory Room database.
+
 ## Key decisions
 
-- **Category-specific activity details** are stored as a typed JSON column using a
-  kotlinx.serialization `TypeConverter`. This keeps the Room schema stable while letting
-  each category carry its own detail shape (sleep, food, workout, study, custom).
-  Rationale: fewer tables and migrations now, easy to evolve the payload.
+- **Category-specific activity details** are persisted as a typed JSON payload
+  (`ActivityDetails` sealed hierarchy serialized with kotlinx.serialization) in one TEXT
+  column, built and parsed in the data mappers. This keeps the Room schema stable while
+  letting each category carry its own detail shape (sleep, food, workout, study, custom).
+  Rationale: fewer tables and migrations now, easy to evolve the payload. Plain scalars
+  (times, enums) still use Room `TypeConverter`s.
 - **Navigation** uses type-safe Kotlin Serialization routes (`@Serializable data object`)
   rather than string routes.
 - **Module layout** stays single-module with clean packages to avoid over-engineering.

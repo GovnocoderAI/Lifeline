@@ -14,12 +14,12 @@ import com.lifeline.app.feature.today.TodayScreen
 @Composable
 fun LifelineNavHost(
     navController: NavHostController,
-    modifier: Modifier = Modifier,
+    modifier: Modifier = Modifier
 ) {
     NavHost(
         navController = navController,
         startDestination = TodayRoute,
-        modifier = modifier,
+        modifier = modifier
     ) {
         composable<TodayRoute> { TodayScreen() }
         composable<HistoryRoute> { HistoryScreen() }

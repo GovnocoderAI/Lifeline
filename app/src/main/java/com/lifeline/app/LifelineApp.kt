@@ -31,7 +31,7 @@ fun LifelineApp(navController: NavHostController = rememberNavController()) {
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
-                title = { Text(stringResource(currentTopLevel.labelRes)) },
+                title = { Text(stringResource(currentTopLevel.labelRes)) }
             )
         },
         bottomBar = {
@@ -45,13 +45,13 @@ fun LifelineApp(navController: NavHostController = rememberNavController()) {
                         launchSingleTop = true
                         restoreState = true
                     }
-                },
+                }
             )
-        },
+        }
     ) { innerPadding ->
         LifelineNavHost(
             navController = navController,
-            modifier = Modifier.padding(innerPadding),
+            modifier = Modifier.padding(innerPadding)
         )
     }
 }

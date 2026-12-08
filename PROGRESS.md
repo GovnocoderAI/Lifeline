@@ -15,7 +15,19 @@ Living checklist for the Lifeline build. Update after every phase.
   - [x] ktlint configured
   - [x] Unit test for `formatDuration`
   - [x] Build green: `assembleDebug testDebugUnitTest lintDebug`
-- [ ] **Phase 1 — Data layer** (Room entities, DAOs, repositories, seeding, tests)
+- [x] **Phase 1 — Data layer**
+  - [x] Domain models: `Category`, `ActivityEntry` (+ sealed `ActivityDetails`),
+        `Goal`, `PlannedItem`, `Reflection`
+  - [x] Repository contracts in `domain/repository`
+  - [x] Room entities + DAOs for all five models, FK/indexes
+  - [x] `LifelineDatabase` with exported schema (`app/schemas/.../1.json`)
+  - [x] `Converters` for Instant / LocalDate / LocalTime / enums
+  - [x] JSON persistence for details, tags, checklists (`LifelineJson`)
+  - [x] Entity ↔ domain mappers and repository implementations
+  - [x] Hilt modules: database, repositories, application scope
+  - [x] Default categories seeder wired into `LifelineApplication`
+  - [x] Tests: Category/Activity DAO, Category repo + seeding, JSON round-trip (14 total)
+  - [x] Build green: `ktlintCheck assembleDebug testDebugUnitTest lintDebug`
 - [ ] **Phase 2 — Logging** (timer + foreground service + notification, add/edit, Today)
 - [ ] **Phase 3 — History** (calendar, day list, filters, search, edit/delete/undo)
 - [ ] **Phase 4 — Goals & Plans**

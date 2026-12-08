@@ -14,6 +14,6 @@ fun TodayScreen(modifier: Modifier = Modifier) {
         icon = Icons.Filled.Home,
         title = stringResource(R.string.today_empty_title),
         message = stringResource(R.string.today_empty_message),
-        modifier = modifier,
+        modifier = modifier
     )
 }

@@ -14,6 +14,6 @@ fun PlansScreen(modifier: Modifier = Modifier) {
         icon = Icons.AutoMirrored.Filled.List,
         title = stringResource(R.string.plans_empty_title),
         message = stringResource(R.string.plans_empty_message),
-        modifier = modifier,
+        modifier = modifier
     )
 }
