@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lifeline</string>
+
+    <string name="nav_today">Today</string>
+    <string name="nav_history">History</string>
+    <string name="nav_stats">Statistics</string>
+    <string name="nav_plans">Plans</string>
+    <string name="nav_settings">Settings</string>
+
+    <string name="today_empty_title">Nothing logged yet</string>
+    <string name="today_empty_message">Start an activity to begin building your day\'s timeline.</string>
+
+    <string name="history_empty_title">No history yet</string>
+    <string name="history_empty_message">Activities you log will show up here, grouped by day.</string>
+
+    <string name="stats_empty_title">No statistics yet</string>
+    <string name="stats_empty_message">Track a few days to unlock charts, streaks and insights.</string>
+
+    <string name="plans_empty_title">No plans yet</string>
+    <string name="plans_empty_message">Set goals and plan activities to build better routines.</string>
+
+    <string name="settings_empty_title">Settings</string>
+    <string name="settings_empty_message">Appearance, reminders and data tools arrive in a later phase.</string>
+</resources>

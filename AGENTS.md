@@ -1,0 +1,109 @@
+# AGENTS.md
+
+Project-wide facts and conventions for anyone (human or AI) working on **Lifeline**.
+
+## What this is
+
+Lifeline is a personal life-tracker for Android. It logs everything you do during a
+day (sleep, food, workouts, study, custom activities), tracks progress against goals,
+lets you plan ahead, and helps you reflect on how each activity went.
+
+The app is built as a portfolio-grade open-source project, so architecture, UX polish,
+tests and documentation are first-class requirements.
+
+## Architecture
+
+Clean-ish MVVM with unidirectional data flow:
+
+```
+ui (Compose + ViewModel)  ->  domain (models + use cases)  ->  data (repositories, Room, DataStore)
+```
+
+- `ui` holds immutable `UiState` data classes exposed as `StateFlow` from ViewModels.
+- One-off events (navigation, snackbars) are delivered via `Channel` / `SharedFlow`.
+- `domain` contains pure Kotlin models, use cases and repository interfaces. No Android
+  framework types leak into this layer.
+- `data` implements repository interfaces on top of Room and DataStore.
+- Dependency injection is Hilt. ViewModels are `@HiltViewModel`.
+
+Single Gradle module (`:app`) with clean packages under `com.lifeline.app`:
+
+```
+core/            # cross-cutting: designsystem, navigation, util
+data/            # repositories, Room, DataStore (added in Phase 1)
+domain/          # models, use cases, repository contracts (added in Phase 1)
+feature/         # one package per screen group (today, history, stats, plans, settings, ...)
+```
+
+Do not split into many Gradle modules until there is a concrete need.
+
+## Tech stack
+
+- Kotlin, Jetpack Compose, Material 3, dynamic color on Android 12+, light/dark theme
+- Navigation Compose with type-safe routes (Kotlin Serialization)
+- Hilt (KSP) for DI
+- Room + Kotlin Coroutines/Flow (Phase 1)
+- DataStore Preferences for settings (Phase 6)
+- WorkManager for reminders, foreground service for the running timer (Phases 2/6)
+- Vico for charts (Phase 5), Glance for the widget (Phase 7)
+- `java.time` for all date/time work
+- Latest stable versions are pinned in `gradle/libs.versions.toml`
+
+## Design system
+
+Tokens and reusable components live in `core/designsystem`:
+
+- `theme/Color.kt` – brand palette plus one accent per activity category
+- `theme/Type.kt` – typography scale
+- `theme/Shape.kt` – corner radius scale
+- `theme/Spacing.kt` – 4/8 dp spacing tokens (use these, not raw dp)
+- `theme/Theme.kt` – `LifelineTheme` entry point
+- `component/` – reusable widgets (e.g. `EmptyState`)
+
+Main components should ship with `@Preview`s (light and dark where relevant).
+
+## Build commands
+
+On Windows the project **must live on an ASCII path** (AGP rejects non-ASCII project
+paths; the user profile here contains Cyrillic characters). This checkout lives at
+`C:\Lifeline`. The toolchain and Gradle cache are also on ASCII paths. Set the
+environment before building:
+
+```powershell
+$env:JAVA_HOME = "C:\Android\jdk-21"
+$env:ANDROID_HOME = "C:\Android\Sdk"
+$env:GRADLE_USER_HOME = "C:\Android\gradle-home"
+```
+
+Then, from the project root:
+
+```powershell
+.\gradlew.bat assembleDebug testDebugUnitTest lintDebug
+.\gradlew.bat ktlintCheck      # code style
+```
+
+Requirements: JDK 17+ (21 used here), Android SDK platform 35, build-tools 35.0.0.
+
+## Conventions
+
+- No hardcoded user-facing strings – everything goes through `strings.xml`.
+- No `// TODO implement` or stub screens in a finished phase.
+- Small, focused files (aim < ~400 lines). No God-ViewModels.
+- Immutable `UiState`, `StateFlow` in ViewModels, events via `Channel`/`SharedFlow`.
+- Follow the existing package structure; new screens get a `feature/<name>` package.
+- Keep `PROGRESS.md` current. Commit after every phase with a Conventional Commit.
+
+## Key decisions
+
+- **Category-specific activity details** are stored as a typed JSON column using a
+  kotlinx.serialization `TypeConverter`. This keeps the Room schema stable while letting
+  each category carry its own detail shape (sleep, food, workout, study, custom).
+  Rationale: fewer tables and migrations now, easy to evolve the payload.
+- **Navigation** uses type-safe Kotlin Serialization routes (`@Serializable data object`)
+  rather than string routes.
+- **Module layout** stays single-module with clean packages to avoid over-engineering.
+
+## Git
+
+- Conventional Commits: `feat:`, `fix:`, `chore:`, `docs:`, `test:`, `refactor:`.
+- One commit per completed phase (minimum).

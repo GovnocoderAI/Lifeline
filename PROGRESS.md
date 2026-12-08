@@ -1,0 +1,40 @@
+# PROGRESS
+
+Living checklist for the Lifeline build. Update after every phase.
+
+## Phase status
+
+- [x] **Phase 0 — Plan & setup**
+  - [x] Gradle Kotlin DSL skeleton + version catalog (`gradle/libs.versions.toml`)
+  - [x] Hilt application + `@AndroidEntryPoint` activity
+  - [x] Material 3 theme with dynamic color, light/dark
+  - [x] Navigation shell with bottom bar (Today / History / Statistics / Plans / Settings),
+        type-safe routes
+  - [x] Design system skeleton (color / type / shape / spacing / `EmptyState`)
+  - [x] `.gitignore`, `AGENTS.md`, `PROGRESS.md`
+  - [x] ktlint configured
+  - [x] Unit test for `formatDuration`
+  - [x] Build green: `assembleDebug testDebugUnitTest lintDebug`
+- [ ] **Phase 1 — Data layer** (Room entities, DAOs, repositories, seeding, tests)
+- [ ] **Phase 2 — Logging** (timer + foreground service + notification, add/edit, Today)
+- [ ] **Phase 3 — History** (calendar, day list, filters, search, edit/delete/undo)
+- [ ] **Phase 4 — Goals & Plans**
+- [ ] **Phase 5 — Statistics** (charts, streaks, insights)
+- [ ] **Phase 6 — Reflection, reminders, settings, categories**
+- [ ] **Phase 7 — Export/import, demo data, onboarding, widget, localization**
+- [ ] **Phase 8 — Polish** (animations, states, a11y, R8, icon)
+- [ ] **Phase 9 — Tests & CI**
+- [ ] **Phase 10 — GitHub release readiness**
+
+## Known issues
+
+- None yet.
+
+## Environment notes
+
+- Project path is ASCII by necessity: `C:\Lifeline` (AGP rejects non-ASCII project paths;
+  the Windows user folder contains Cyrillic characters).
+- JDK 21: `C:\Android\jdk-21`
+- Android SDK: `C:\Android\Sdk` (platform 35, build-tools 35.0.0)
+- Gradle home / cache: `C:\Android\gradle-home`
+- TLS downloads on this machine require `curl --ssl-no-revoke` (revocation offline).
