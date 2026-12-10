@@ -70,7 +70,15 @@ Living checklist for the Lifeline build. Update after every phase.
   - [x] Previous-period comparison + text insights (best day/month, top category)
   - [x] Pure `computeStats` calculator with unit tests (39 total)
   - [x] Build green: `ktlintCheck assembleDebug testDebugUnitTest lintDebug`
-- [ ] **Phase 6 — Reflection, reminders, settings, categories**
+- [x] **Phase 6 — Reflection, reminders, settings, categories**
+  - [x] DataStore-backed settings; theme mode + dynamic color applied app-wide
+  - [x] 24h time format in time fields/cards; first day of week in History/Stats/Goals
+  - [x] WorkManager reminders (sleep, evening reflection, daily plan) via Hilt worker
+  - [x] Reflection editor (what went well / to improve / day score), one per day
+  - [x] Category management: add/edit, icon picker, color palette, archive, reorder
+  - [x] Settings screen: appearance, reminders, categories and reflection entry points
+  - [x] Next-occurrence unit tests (42 total)
+  - [x] Build green: `ktlintCheck assembleDebug testDebugUnitTest lintDebug`
 - [ ] **Phase 7 — Export/import, demo data, onboarding, widget, localization**
 - [ ] **Phase 8 — Polish** (animations, states, a11y, R8, icon)
 - [ ] **Phase 9 — Tests & CI**

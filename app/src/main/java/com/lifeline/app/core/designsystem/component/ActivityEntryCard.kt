@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import com.lifeline.app.R
 import com.lifeline.app.core.designsystem.category.icon
 import com.lifeline.app.core.designsystem.theme.Spacing
+import com.lifeline.app.core.settings.LocalAppSettings
 import com.lifeline.app.core.util.formatClock
 import com.lifeline.app.core.util.formatDuration
 import com.lifeline.app.domain.model.ActivityEntry
@@ -49,6 +50,7 @@ fun ActivityEntryCard(
     modifier: Modifier = Modifier
 ) {
     val color = category?.let { Color(it.color) } ?: MaterialTheme.colorScheme.primary
+    val use24Hour = LocalAppSettings.current.use24HourFormat
     Card(onClick = onClick, modifier = modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier.padding(Spacing.md),
@@ -79,7 +81,7 @@ fun ActivityEntryCard(
                     entry.rating?.let { RatingStars(it) }
                 }
                 Text(
-                    text = timeRangeLabel(entry),
+                    text = timeRangeLabel(entry, use24Hour),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -159,8 +161,10 @@ private fun RatingStars(rating: Int) {
     }
 }
 
-private fun timeRangeLabel(entry: ActivityEntry): String {
-    val end = entry.endTime ?: return entry.startTime.formatClock()
+private fun timeRangeLabel(entry: ActivityEntry, use24Hour: Boolean): String {
+    val end = entry.endTime ?: return entry.startTime.formatClock(use24Hour = use24Hour)
     val minutes = Duration.between(entry.startTime, end).toMinutes().coerceAtLeast(0)
-    return "${entry.startTime.formatClock()} – ${end.formatClock()} · ${formatDuration(minutes)}"
+    val start = entry.startTime.formatClock(use24Hour = use24Hour)
+    val endTime = end.formatClock(use24Hour = use24Hour)
+    return "$start – $endTime · ${formatDuration(minutes)}"
 }

@@ -25,3 +25,12 @@ data class GoalEditorRoute(val goalId: Long? = null)
 
 @Serializable
 data class PlanItemEditorRoute(val itemId: Long? = null, val date: String? = null)
+
+@Serializable
+data object CategoriesRoute
+
+@Serializable
+data class CategoryEditorRoute(val categoryId: Long? = null)
+
+@Serializable
+data class ReflectionRoute(val date: String? = null)

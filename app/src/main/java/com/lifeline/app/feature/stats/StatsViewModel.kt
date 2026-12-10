@@ -2,13 +2,13 @@ package com.lifeline.app.feature.stats
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.lifeline.app.domain.repository.SettingsRepository
 import com.lifeline.app.domain.usecase.ObserveAllEntriesUseCase
 import com.lifeline.app.domain.usecase.ObserveCategoriesUseCase
 import com.lifeline.app.domain.usecase.ObserveGoalsUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.Instant
 import java.time.ZoneId
-import java.time.temporal.WeekFields
 import java.util.Locale
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -21,12 +21,12 @@ import kotlinx.coroutines.flow.stateIn
 class StatsViewModel @Inject constructor(
     observeAllEntries: ObserveAllEntriesUseCase,
     observeCategories: ObserveCategoriesUseCase,
-    observeGoals: ObserveGoalsUseCase
+    observeGoals: ObserveGoalsUseCase,
+    settingsRepository: SettingsRepository
 ) : ViewModel() {
 
     private val period = MutableStateFlow(StatsPeriod.WEEK)
     private val zone: ZoneId = ZoneId.systemDefault()
-    private val weekStart = WeekFields.of(Locale.getDefault()).firstDayOfWeek
     private val locale: Locale = Locale.getDefault()
     private val now: Instant = Instant.now()
 
@@ -34,8 +34,9 @@ class StatsViewModel @Inject constructor(
         period,
         observeAllEntries(),
         observeCategories(),
-        observeGoals()
-    ) { selectedPeriod, entries, categories, goals ->
+        observeGoals(),
+        settingsRepository.observe()
+    ) { selectedPeriod, entries, categories, goals, settings ->
         computeStats(
             allEntries = entries,
             categories = categories,
@@ -43,7 +44,7 @@ class StatsViewModel @Inject constructor(
             period = selectedPeriod,
             now = now,
             zone = zone,
-            weekStart = weekStart,
+            weekStart = settings.firstDayOfWeek,
             locale = locale
         )
     }.stateIn(

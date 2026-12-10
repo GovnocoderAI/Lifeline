@@ -8,8 +8,15 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
 import androidx.core.content.ContextCompat
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lifeline.app.core.designsystem.theme.LifelineTheme
+import com.lifeline.app.core.settings.LocalAppSettings
+import com.lifeline.app.domain.model.ThemeMode
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -23,8 +30,17 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         requestNotificationPermissionIfNeeded()
         setContent {
-            LifelineTheme {
-                LifelineApp()
+            val rootViewModel: RootViewModel = hiltViewModel()
+            val settings by rootViewModel.settings.collectAsStateWithLifecycle()
+            val darkTheme = when (settings.themeMode) {
+                ThemeMode.SYSTEM -> isSystemInDarkTheme()
+                ThemeMode.LIGHT -> false
+                ThemeMode.DARK -> true
+            }
+            CompositionLocalProvider(LocalAppSettings provides settings) {
+                LifelineTheme(darkTheme = darkTheme, dynamicColor = settings.dynamicColor) {
+                    LifelineApp()
+                }
             }
         }
     }

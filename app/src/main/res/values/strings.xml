@@ -196,4 +196,55 @@
     <string name="stats_top_category">Most time: %1$s (%2$s)</string>
     <string name="stats_value_dash">—</string>
     <string name="stats_slice_format">%1$s · %2$d%%</string>
+
+    <!-- Reminders -->
+    <string name="reminder_channel_name">Reminders</string>
+    <string name="reminder_channel_description">Sleep, plan and reflection reminders</string>
+    <string name="reminder_sleep_title">Time to wind down</string>
+    <string name="reminder_sleep_text">Log your sleep or set your bedtime routine.</string>
+    <string name="reminder_reflection_title">How did your day go?</string>
+    <string name="reminder_reflection_text">Take a minute to reflect on today.</string>
+    <string name="reminder_plans_title">Plan your day</string>
+    <string name="reminder_plans_text">Check your plan and set your intentions.</string>
+
+    <!-- Settings -->
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_dynamic_color">Dynamic color</string>
+    <string name="settings_first_day">First day of week</string>
+    <string name="settings_monday">Monday</string>
+    <string name="settings_sunday">Sunday</string>
+    <string name="settings_use_24h">24-hour time</string>
+    <string name="settings_reminders">Reminders</string>
+    <string name="settings_reminder_sleep">Sleep reminder</string>
+    <string name="settings_reminder_reflection">Evening reflection</string>
+    <string name="settings_reminder_plans">Daily plan</string>
+    <string name="settings_categories_hint">Add, edit, archive and reorder</string>
+    <string name="settings_reflection_hint">Write a note about how today went</string>
+    <string name="settings_open">Open</string>
+
+    <!-- Categories -->
+    <string name="categories_title">Categories</string>
+    <string name="categories_add">Add category</string>
+    <string name="category_editor_title_new">New category</string>
+    <string name="category_editor_title_edit">Edit category</string>
+    <string name="category_name">Name</string>
+    <string name="category_icon">Icon</string>
+    <string name="category_color">Color</string>
+    <string name="category_archived">Archived</string>
+    <string name="category_move_up">Move up</string>
+    <string name="category_move_down">Move down</string>
+    <string name="category_name_required">Please enter a name</string>
+
+    <!-- Reflection -->
+    <string name="reflection_title">Reflection</string>
+    <string name="reflection_went_well">What went well?</string>
+    <string name="reflection_went_well_hint">Something that felt good…</string>
+    <string name="reflection_to_improve">What to improve?</string>
+    <string name="reflection_to_improve_hint">One thing to adjust…</string>
+    <string name="reflection_day_score">Day score</string>
+    <string name="reflection_saved">Reflection saved</string>
 </resources>

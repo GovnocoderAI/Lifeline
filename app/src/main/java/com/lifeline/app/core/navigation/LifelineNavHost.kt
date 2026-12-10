@@ -5,14 +5,18 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import com.lifeline.app.feature.categories.CategoriesScreen
+import com.lifeline.app.feature.categories.CategoryEditorScreen
 import com.lifeline.app.feature.entry.EntryEditorScreen
 import com.lifeline.app.feature.history.HistoryScreen
 import com.lifeline.app.feature.plans.GoalEditorScreen
 import com.lifeline.app.feature.plans.PlanEditorScreen
 import com.lifeline.app.feature.plans.PlansScreen
+import com.lifeline.app.feature.reflection.ReflectionScreen
 import com.lifeline.app.feature.settings.SettingsScreen
 import com.lifeline.app.feature.stats.StatsScreen
 import com.lifeline.app.feature.today.TodayScreen
+import java.time.LocalDate
 
 @Composable
 fun LifelineNavHost(
@@ -48,7 +52,14 @@ fun LifelineNavHost(
                 }
             )
         }
-        composable<SettingsRoute> { SettingsScreen() }
+        composable<SettingsRoute> {
+            SettingsScreen(
+                onOpenCategories = { navController.navigate(CategoriesRoute) },
+                onOpenReflection = {
+                    navController.navigate(ReflectionRoute(date = LocalDate.now().toString()))
+                }
+            )
+        }
         composable<EntryEditorRoute> {
             EntryEditorScreen(onDone = { navController.popBackStack() })
         }
@@ -57,6 +68,21 @@ fun LifelineNavHost(
         }
         composable<PlanItemEditorRoute> {
             PlanEditorScreen(onDone = { navController.popBackStack() })
+        }
+        composable<CategoriesRoute> {
+            CategoriesScreen(
+                onBack = { navController.popBackStack() },
+                onAddCategory = { navController.navigate(CategoryEditorRoute()) },
+                onEditCategory = { categoryId ->
+                    navController.navigate(CategoryEditorRoute(categoryId))
+                }
+            )
+        }
+        composable<CategoryEditorRoute> {
+            CategoryEditorScreen(onDone = { navController.popBackStack() })
+        }
+        composable<ReflectionRoute> {
+            ReflectionScreen(onDone = { navController.popBackStack() })
         }
     }
 }

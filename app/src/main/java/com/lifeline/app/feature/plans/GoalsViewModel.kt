@@ -3,8 +3,8 @@ package com.lifeline.app.feature.plans
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.lifeline.app.domain.logic.calculateGoalProgress
-import com.lifeline.app.domain.logic.startOfWeek
 import com.lifeline.app.domain.model.Goal
+import com.lifeline.app.domain.repository.SettingsRepository
 import com.lifeline.app.domain.usecase.DeleteGoalUseCase
 import com.lifeline.app.domain.usecase.ObserveCategoriesUseCase
 import com.lifeline.app.domain.usecase.ObserveEntriesBetweenUseCase
@@ -12,8 +12,6 @@ import com.lifeline.app.domain.usecase.ObserveGoalsUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.Instant
 import java.time.ZoneId
-import java.time.temporal.WeekFields
-import java.util.Locale
 import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -26,22 +24,24 @@ class GoalsViewModel @Inject constructor(
     observeGoals: ObserveGoalsUseCase,
     observeCategories: ObserveCategoriesUseCase,
     observeEntriesBetween: ObserveEntriesBetweenUseCase,
+    settingsRepository: SettingsRepository,
     private val deleteGoal: DeleteGoalUseCase
 ) : ViewModel() {
 
     private val zone: ZoneId = ZoneId.systemDefault()
-    private val weekStart = WeekFields.of(Locale.getDefault()).firstDayOfWeek
     private val now: Instant = Instant.now()
     private val today = now.atZone(zone).toLocalDate()
-    private val windowStartDate = minOf(startOfWeek(today, weekStart), today.withDayOfMonth(1))
+    private val windowStartDate = minOf(today.withDayOfMonth(1), today.minusDays(7))
     private val windowStart = windowStartDate.atStartOfDay(zone).toInstant()
     private val windowEnd = now.plusSeconds(1)
 
     val uiState: StateFlow<GoalsUiState> = combine(
         observeGoals(),
         observeCategories(),
-        observeEntriesBetween(windowStart, windowEnd)
-    ) { goals, categories, entries ->
+        observeEntriesBetween(windowStart, windowEnd),
+        settingsRepository.observe()
+    ) { goals, categories, entries, settings ->
+        val weekStart = settings.firstDayOfWeek
         val items = goals
             .map { goal ->
                 GoalItem(

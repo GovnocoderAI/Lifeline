@@ -30,6 +30,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDecoration
 import com.lifeline.app.R
 import com.lifeline.app.core.designsystem.theme.Spacing
+import com.lifeline.app.core.settings.LocalAppSettings
 import com.lifeline.app.core.util.formatClock
 import com.lifeline.app.core.util.formatDuration
 import com.lifeline.app.domain.model.PlanStatus
@@ -49,6 +50,7 @@ fun PlanItemCard(
     val item = ui.item
     val status = item.status
     val color = ui.category?.let { Color(it.color) } ?: MaterialTheme.colorScheme.primary
+    val use24Hour = LocalAppSettings.current.use24HourFormat
     var menuExpanded by remember { mutableStateOf(false) }
 
     Card(onClick = onClick, modifier = modifier.fillMaxWidth()) {
@@ -82,7 +84,7 @@ fun PlanItemCard(
                         TextDecoration.None
                     }
                 )
-                val meta = metaText(ui)
+                val meta = metaText(ui, use24Hour)
                 if (meta.isNotBlank()) {
                     Text(
                         text = meta,
@@ -165,9 +167,9 @@ private fun statusIcon(status: PlanStatus): ImageVector = when (status) {
     PlanStatus.PLANNED, PlanStatus.PARTIAL -> Icons.Filled.RadioButtonUnchecked
 }
 
-private fun metaText(ui: PlanItemUi): String {
+private fun metaText(ui: PlanItemUi, use24Hour: Boolean): String {
     val parts = buildList {
-        ui.item.startTime?.let { add(it.formatClock()) }
+        ui.item.startTime?.let { add(it.formatClock(use24Hour)) }
         ui.item.plannedDurationMinutes?.let { add(formatDuration(it.toLong())) }
         ui.category?.let { add(it.name) }
     }

@@ -46,6 +46,7 @@ import com.lifeline.app.core.designsystem.component.DateField
 import com.lifeline.app.core.designsystem.component.ScoreSelector
 import com.lifeline.app.core.designsystem.component.TimeField
 import com.lifeline.app.core.designsystem.theme.Spacing
+import com.lifeline.app.core.settings.LocalAppSettings
 import com.lifeline.app.feature.entry.component.CategoryDetailsForm
 import kotlinx.coroutines.flow.collectLatest
 
@@ -58,6 +59,7 @@ fun EntryEditorScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
+    val use24Hour = LocalAppSettings.current.use24HourFormat
 
     val overlapMessage = stringResource(R.string.entry_editor_error_overlap)
     val invalidTimeMessage = stringResource(R.string.entry_editor_error_invalid_time)
@@ -163,13 +165,15 @@ fun EntryEditorScreen(
                     label = stringResource(R.string.entry_editor_start),
                     time = state.startTime,
                     onTimeChange = viewModel::onStartTimeChange,
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
+                    use24Hour = use24Hour
                 )
                 TimeField(
                     label = stringResource(R.string.entry_editor_end),
                     time = state.endTime,
                     onTimeChange = viewModel::onEndTimeChange,
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
+                    use24Hour = use24Hour
                 )
             }
 

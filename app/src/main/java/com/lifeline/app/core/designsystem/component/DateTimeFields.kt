@@ -86,13 +86,14 @@ fun TimeField(
     label: String,
     time: LocalTime,
     onTimeChange: (LocalTime) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    use24Hour: Boolean = true
 ) {
     var showDialog by remember { mutableStateOf(false) }
 
     FieldSurface(
         label = label,
-        value = time.formatClock(),
+        value = time.formatClock(use24Hour),
         onClick = { showDialog = true },
         modifier = modifier
     )
@@ -101,7 +102,7 @@ fun TimeField(
         val state = rememberTimePickerState(
             initialHour = time.hour,
             initialMinute = time.minute,
-            is24Hour = true
+            is24Hour = use24Hour
         )
         AlertDialog(
             onDismissRequest = { showDialog = false },

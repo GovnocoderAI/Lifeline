@@ -31,11 +31,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.lifeline.app.R
 import com.lifeline.app.core.designsystem.theme.Spacing
+import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
-import java.time.temporal.WeekFields
 import java.util.Locale
 
 @Composable
@@ -43,17 +43,17 @@ fun MonthCalendar(
     month: YearMonth,
     selectedDate: LocalDate?,
     datesWithEntries: Set<LocalDate>,
+    weekStart: DayOfWeek,
     onPreviousMonth: () -> Unit,
     onNextMonth: () -> Unit,
     onDayClick: (LocalDate) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val locale = Locale.getDefault()
-    val firstDayOfWeek = remember(locale) { WeekFields.of(locale).firstDayOfWeek }
     val monthFormatter = remember(locale) { DateTimeFormatter.ofPattern("LLLL yyyy", locale) }
-    val weekdayLabels = remember(firstDayOfWeek, locale) {
+    val weekdayLabels = remember(weekStart, locale) {
         (0L..6L).map { offset ->
-            firstDayOfWeek.plus(offset).getDisplayName(TextStyle.SHORT, locale)
+            weekStart.plus(offset).getDisplayName(TextStyle.SHORT, locale)
         }
     }
     val today = LocalDate.now()
@@ -96,7 +96,7 @@ fun MonthCalendar(
         Spacer(Modifier.height(Spacing.xs))
 
         val firstOfMonth = month.atDay(1)
-        val offset = ((firstOfMonth.dayOfWeek.value - firstDayOfWeek.value) + 7) % 7
+        val offset = ((firstOfMonth.dayOfWeek.value - weekStart.value) + 7) % 7
         val daysInMonth = month.lengthOfMonth()
         val rows = (offset + daysInMonth + 6) / 7
 

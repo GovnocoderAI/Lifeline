@@ -5,11 +5,13 @@ import com.lifeline.app.data.repository.CategoryRepositoryImpl
 import com.lifeline.app.data.repository.GoalRepositoryImpl
 import com.lifeline.app.data.repository.PlanRepositoryImpl
 import com.lifeline.app.data.repository.ReflectionRepositoryImpl
+import com.lifeline.app.data.settings.SettingsRepositoryImpl
 import com.lifeline.app.domain.repository.ActivityRepository
 import com.lifeline.app.domain.repository.CategoryRepository
 import com.lifeline.app.domain.repository.GoalRepository
 import com.lifeline.app.domain.repository.PlanRepository
 import com.lifeline.app.domain.repository.ReflectionRepository
+import com.lifeline.app.domain.repository.SettingsRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -38,4 +40,8 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindReflectionRepository(impl: ReflectionRepositoryImpl): ReflectionRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindSettingsRepository(impl: SettingsRepositoryImpl): SettingsRepository
 }

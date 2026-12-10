@@ -162,6 +162,20 @@ Requirements: JDK 17+ (21 used here), Android SDK platform 35, build-tools 35.0.
 - Vico is intentionally pinned to 2.0.0 because it targets Kotlin 2.1 / AndroidX Compose,
   matching this project (Vico 3.x is built against Kotlin 2.3+).
 
+## Settings, reminders & reflection
+
+- Settings are persisted in DataStore (`data/settings/SettingsRepositoryImpl`) and exposed via
+  `SettingsRepository.observe()`. `RootViewModel` applies the theme mode + dynamic color at the
+  root, and `LocalAppSettings` provides first-day-of-week / 24h formatting to the Compose tree.
+- Reminders use WorkManager. `ReminderScheduler` enqueues one unique periodic work per enabled
+  reminder with an initial delay to the next occurrence (`nextOccurrenceInstant`).
+  `ReminderWorker` (Hilt-Worker) posts the notification. The default WorkManager initializer is
+  removed; `LifelineApplication` supplies the `HiltWorkerFactory` configuration.
+- Categories: add/edit, archive and reorder. Icon keys map to vectors via `iconForKey`; colors
+  come from `CategoryColorPalette`.
+- Reflection: at most one per day, edited in `ReflectionScreen` and stored via
+  `ReflectionRepository`.
+
 ## Key decisions
 
 - **Category-specific activity details** are persisted as a typed JSON payload

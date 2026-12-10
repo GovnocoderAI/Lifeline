@@ -48,6 +48,7 @@ import com.lifeline.app.R
 import com.lifeline.app.core.designsystem.component.DateField
 import com.lifeline.app.core.designsystem.component.TimeField
 import com.lifeline.app.core.designsystem.theme.Spacing
+import com.lifeline.app.core.settings.LocalAppSettings
 import com.lifeline.app.domain.model.RecurrenceRule
 import kotlinx.coroutines.flow.collectLatest
 
@@ -60,6 +61,7 @@ fun PlanEditorScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
+    val use24Hour = LocalAppSettings.current.use24HourFormat
     val titleRequired = stringResource(R.string.plan_title_required)
     val durationInvalid = stringResource(R.string.plan_duration_invalid)
     val saveFailed = stringResource(R.string.entry_editor_error_save)
@@ -186,7 +188,8 @@ fun PlanEditorScreen(
                     label = stringResource(R.string.plan_time),
                     time = state.startTime,
                     onTimeChange = viewModel::onStartTimeChange,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
+                    use24Hour = use24Hour
                 )
             }
 

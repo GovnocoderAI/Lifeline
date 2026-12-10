@@ -46,6 +46,7 @@ import com.lifeline.app.core.designsystem.category.icon
 import com.lifeline.app.core.designsystem.component.EmptyState
 import com.lifeline.app.core.designsystem.component.SwipeToDeleteEntry
 import com.lifeline.app.core.designsystem.theme.Spacing
+import com.lifeline.app.core.settings.LocalAppSettings
 import com.lifeline.app.core.util.formatDate
 import com.lifeline.app.core.util.formatDuration
 import com.lifeline.app.domain.model.ActivityEntry
@@ -65,6 +66,7 @@ fun HistoryScreen(
     val scope = rememberCoroutineScope()
     val deletedMessage = stringResource(R.string.today_entry_deleted)
     val undoLabel = stringResource(R.string.action_undo)
+    val weekStart = LocalAppSettings.current.firstDayOfWeek
 
     Scaffold(
         modifier = modifier,
@@ -81,6 +83,7 @@ fun HistoryScreen(
                     month = state.visibleMonth,
                     selectedDate = state.selectedDate,
                     datesWithEntries = state.datesWithEntries,
+                    weekStart = weekStart,
                     onPreviousMonth = viewModel::showPreviousMonth,
                     onNextMonth = viewModel::showNextMonth,
                     onDayClick = viewModel::selectDate
