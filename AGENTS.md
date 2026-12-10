@@ -150,6 +150,18 @@ Requirements: JDK 17+ (21 used here), Android SDK platform 35, build-tools 35.0.
   overlap via `SaveEntryUseCase`) and links the created entry back to the plan
   (`linkedEntryId`, status DONE).
 
+## Statistics
+
+- The Statistics tab combines all entries, categories and goals.
+- `feature/stats/StatisticsCalculator.kt` is pure and unit-tested: bucketed totals for the
+  selected period (week/month/year), category distribution, rating averages, sleep/workout/
+  study aggregates, all-time streaks, active-goal completion, and the previous-period delta.
+- Charts use Vico 2.0.0 (`com.patrykandpatrick.vico:compose-m3`): a column chart for tracked
+  time and a line chart for ratings. The category donut is a small custom `Canvas` (the
+  Vico pie API isn't needed here).
+- Vico is intentionally pinned to 2.0.0 because it targets Kotlin 2.1 / AndroidX Compose,
+  matching this project (Vico 3.x is built against Kotlin 2.3+).
+
 ## Key decisions
 
 - **Category-specific activity details** are persisted as a typed JSON payload

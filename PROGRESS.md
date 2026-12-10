@@ -61,7 +61,15 @@ Living checklist for the Lifeline build. Update after every phase.
   - [x] Mark done / skip / delete and "convert plan to entry" (overlap-safe, linked)
   - [x] New routes: goal editor + plan editor; bars hidden for non-top-level screens
   - [x] Build green: `ktlintCheck assembleDebug testDebugUnitTest lintDebug`
-- [ ] **Phase 5 — Statistics** (charts, streaks, insights)
+- [x] **Phase 5 — Statistics**
+  - [x] Period switch: Week / Month / Year
+  - [x] Vico column chart of tracked time per bucket (day/month)
+  - [x] Category distribution donut + legend
+  - [x] Rating trend line chart
+  - [x] Scalar metrics: avg sleep, workouts/week, study time, current/best streak, goals met
+  - [x] Previous-period comparison + text insights (best day/month, top category)
+  - [x] Pure `computeStats` calculator with unit tests (39 total)
+  - [x] Build green: `ktlintCheck assembleDebug testDebugUnitTest lintDebug`
 - [ ] **Phase 6 — Reflection, reminders, settings, categories**
 - [ ] **Phase 7 — Export/import, demo data, onboarding, widget, localization**
 - [ ] **Phase 8 — Polish** (animations, states, a11y, R8, icon)

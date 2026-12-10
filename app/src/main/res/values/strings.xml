@@ -167,4 +167,33 @@
     <string name="plan_checklist_hint">Checklist item</string>
     <string name="plan_title_required">Please enter a title</string>
     <string name="plan_duration_invalid">Enter a valid duration</string>
+
+    <!-- Statistics -->
+    <string name="stats_period_week">Week</string>
+    <string name="stats_period_month">Month</string>
+    <string name="stats_period_year">Year</string>
+    <string name="stats_total_time">Total time</string>
+    <string name="stats_entries">Entries</string>
+    <string name="stats_avg_rating">Avg rating</string>
+    <string name="stats_avg_sleep">Avg sleep</string>
+    <string name="stats_workouts_per_week">Workouts / week</string>
+    <string name="stats_study_time">Study time</string>
+    <string name="stats_current_streak">Current streak</string>
+    <string name="stats_best_streak">Best streak</string>
+    <string name="stats_streak_value">%1$d d</string>
+    <string name="stats_goals">Goals met</string>
+    <string name="stats_goals_value">%1$d/%2$d</string>
+    <string name="stats_tracked_time">Tracked time</string>
+    <string name="stats_rating_trend">Rating trend</string>
+    <string name="stats_distribution">By category</string>
+    <string name="stats_no_ratings">No ratings in this period yet.</string>
+    <string name="stats_insights">Insights</string>
+    <string name="stats_comparison_more">%1$s more than the previous period</string>
+    <string name="stats_comparison_less">%1$s less than the previous period</string>
+    <string name="stats_comparison_same">Same tracked time as the previous period</string>
+    <string name="stats_best_day">Best day: %1$s (%2$s)</string>
+    <string name="stats_best_month">Best month: %1$s (%2$s)</string>
+    <string name="stats_top_category">Most time: %1$s (%2$s)</string>
+    <string name="stats_value_dash">—</string>
+    <string name="stats_slice_format">%1$s · %2$d%%</string>
 </resources>
