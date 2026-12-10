@@ -16,3 +16,6 @@ data object PlansRoute
 
 @Serializable
 data object SettingsRoute
+
+@Serializable
+data class EntryEditorRoute(val entryId: Long? = null)

@@ -27,4 +27,70 @@
 
     <string name="settings_empty_title">Settings</string>
     <string name="settings_empty_message">Appearance, reminders and data tools arrive in a later phase.</string>
+
+    <!-- Logging / timer -->
+    <string name="today_running_title">In progress</string>
+    <string name="today_stop">Stop</string>
+    <string name="today_no_active_title">No active timer</string>
+    <string name="today_no_active_message">Pick a category below to start tracking.</string>
+    <string name="today_quick_start">Quick start</string>
+    <string name="today_timeline">Today\'s timeline</string>
+    <string name="today_add_entry">Add entry</string>
+    <string name="today_timeline_empty">No entries yet today.</string>
+    <string name="today_entry_deleted">Entry deleted</string>
+    <string name="action_undo">Undo</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_back">Back</string>
+    <string name="action_save">Save</string>
+    <string name="action_ok">OK</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_remove">Remove</string>
+
+    <!-- Timer notification -->
+    <string name="timer_channel_name">Activity timer</string>
+    <string name="timer_channel_description">Shows the currently running activity</string>
+    <string name="timer_notification_title">Activity in progress</string>
+    <string name="timer_notification_text">Tap to open Lifeline</string>
+    <string name="timer_notification_stop">Stop</string>
+
+    <!-- Entry editor -->
+    <string name="entry_editor_title_new">New entry</string>
+    <string name="entry_editor_title_edit">Edit entry</string>
+    <string name="entry_editor_category">Category</string>
+    <string name="entry_editor_date">Date</string>
+    <string name="entry_editor_start">Start</string>
+    <string name="entry_editor_end">End</string>
+    <string name="entry_editor_note">Note</string>
+    <string name="entry_editor_note_hint">How did it go?</string>
+    <string name="entry_editor_rating">Rating</string>
+    <string name="entry_editor_energy">Energy</string>
+    <string name="entry_editor_mood">Mood</string>
+    <string name="entry_editor_tags">Tags</string>
+    <string name="entry_editor_tags_hint">Comma separated</string>
+    <string name="entry_editor_error_overlap">This time overlaps another entry</string>
+    <string name="entry_editor_error_invalid_time">End time must be after start time</string>
+    <string name="entry_editor_error_save">Could not save entry</string>
+    <string name="entry_editor_error_loading">Could not load entry</string>
+
+    <!-- Category-specific detail fields -->
+    <string name="details_sleep_quality">Sleep quality</string>
+    <string name="details_food_meal_type">Meal</string>
+    <string name="meal_breakfast">Breakfast</string>
+    <string name="meal_lunch">Lunch</string>
+    <string name="meal_dinner">Dinner</string>
+    <string name="meal_snack">Snack</string>
+    <string name="details_food_description">What did you eat?</string>
+    <string name="details_food_calories">Calories</string>
+    <string name="details_workout_type">Workout type</string>
+    <string name="details_workout_intensity">Intensity</string>
+    <string name="details_workout_exercises">Exercises</string>
+    <string name="details_workout_add_exercise">Add exercise</string>
+    <string name="details_exercise_name">Exercise</string>
+    <string name="details_exercise_sets">Sets</string>
+    <string name="details_exercise_reps">Reps</string>
+    <string name="details_exercise_weight">Weight (kg)</string>
+    <string name="details_study_subject">Subject</string>
+    <string name="details_study_focus">Focus level</string>
+    <string name="details_study_pomodoros">Pomodoros</string>
+    <string name="details_custom_text">Details</string>
 </resources>

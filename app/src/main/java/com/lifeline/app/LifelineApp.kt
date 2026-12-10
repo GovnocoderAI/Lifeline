@@ -23,30 +23,32 @@ import com.lifeline.app.core.navigation.isOn
 fun LifelineApp(navController: NavHostController = rememberNavController()) {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
-    val currentTopLevel =
-        TopLevelDestination.entries
-            .firstOrNull { currentDestination.isOn(it) }
-            ?: TopLevelDestination.TODAY
+    val currentTopLevel = TopLevelDestination.entries
+        .firstOrNull { currentDestination.isOn(it) }
 
     Scaffold(
         topBar = {
-            CenterAlignedTopAppBar(
-                title = { Text(stringResource(currentTopLevel.labelRes)) }
-            )
+            if (currentTopLevel != null) {
+                CenterAlignedTopAppBar(
+                    title = { Text(stringResource(currentTopLevel.labelRes)) }
+                )
+            }
         },
         bottomBar = {
-            LifelineBottomBar(
-                currentDestination = currentDestination,
-                onNavigate = { destination ->
-                    navController.navigate(destination.route) {
-                        popUpTo(navController.graph.findStartDestination().id) {
-                            saveState = true
+            if (currentTopLevel != null) {
+                LifelineBottomBar(
+                    currentDestination = currentDestination,
+                    onNavigate = { destination ->
+                        navController.navigate(destination.route) {
+                            popUpTo(navController.graph.findStartDestination().id) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
                         }
-                        launchSingleTop = true
-                        restoreState = true
                     }
-                }
-            )
+                )
+            }
         }
     ) { innerPadding ->
         LifelineNavHost(

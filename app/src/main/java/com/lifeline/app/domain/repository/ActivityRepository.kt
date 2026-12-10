@@ -16,6 +16,12 @@ interface ActivityRepository {
 
     suspend fun getById(id: Long): ActivityEntry?
 
+    suspend fun findOverlapping(
+        start: Instant,
+        end: Instant,
+        excludeId: Long = 0L
+    ): List<ActivityEntry>
+
     suspend fun insert(entry: ActivityEntry): Long
 
     suspend fun update(entry: ActivityEntry)

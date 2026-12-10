@@ -28,7 +28,20 @@ Living checklist for the Lifeline build. Update after every phase.
   - [x] Default categories seeder wired into `LifelineApplication`
   - [x] Tests: Category/Activity DAO, Category repo + seeding, JSON round-trip (14 total)
   - [x] Build green: `ktlintCheck assembleDebug testDebugUnitTest lintDebug`
-- [ ] **Phase 2 — Logging** (timer + foreground service + notification, add/edit, Today)
+- [x] **Phase 2 — Logging**
+  - [x] Use cases: start (auto-stops previous), stop, save (overlap + range validation),
+        delete/restore, observe running/day/categories
+  - [x] `TimerService` foreground service (type `specialUse`) with live chronometer
+        notification, Stop action, survives app kill; `TimerManager` orchestration
+  - [x] POST_NOTIFICATIONS permission request, notification channel + icon
+  - [x] Today screen: running hero card (live timer + Stop), quick-start grid,
+        timeline with swipe-to-delete + Undo, empty/loading states, FAB
+  - [x] Entry editor: date/time pickers, category selector, per-category forms
+        (sleep/food/workout incl. exercises/study/custom), note, rating/energy/mood, tags
+  - [x] Overlap + invalid-range validation surfaced as snackbars
+  - [x] Editor route added; top/bottom bars hidden for non-top-level destinations
+  - [x] Tests: start/stop, overlap, invalid range, valid persist (19 total)
+  - [x] Build green: `ktlintCheck assembleDebug testDebugUnitTest lintDebug`
 - [ ] **Phase 3 — History** (calendar, day list, filters, search, edit/delete/undo)
 - [ ] **Phase 4 — Goals & Plans**
 - [ ] **Phase 5 — Statistics** (charts, streaks, insights)

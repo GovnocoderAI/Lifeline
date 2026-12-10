@@ -108,6 +108,22 @@ Requirements: JDK 17+ (21 used here), Android SDK platform 35, build-tools 35.0.
   from `strings.xml`), triggered from `LifelineApplication` on an application scope.
 - DAO/repository tests run on the JVM with Robolectric and an in-memory Room database.
 
+## Logging & timer
+
+- The running activity is persisted as an `ActivityEntry` with `endTime == null`; the DB
+  is the single source of truth.
+- `data/timer/TimerService` is a foreground service (`specialUse` type) that observes the
+  running entry and shows an ongoing notification with a live chronometer and a Stop
+  action. `TimerManager` starts/stops both the entry and the service. It survives the app
+  being killed (the entry stays in Room; the service restarts sticky).
+- Starting a new activity auto-stops the previous running one at the same instant.
+- Manual entries go through `SaveEntryUseCase`, which rejects invalid ranges and overlaps
+  (`ActivityRepository.findOverlapping`).
+- The `Today` screen: hero running card with a local 1s ticker, quick-start grid, and a
+  timeline with swipe-to-delete + Undo. The entry editor is a separate nav destination;
+  the app scaffold hides its top/bottom bars there.
+- Plain UI formatting helpers live in `core/util` (clock, localized date, durations).
+
 ## Key decisions
 
 - **Category-specific activity details** are persisted as a typed JSON payload

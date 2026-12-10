@@ -27,6 +27,12 @@ class ActivityRepositoryImpl @Inject constructor(
 
     override suspend fun getById(id: Long): ActivityEntry? = dao.getById(id)?.toDomain()
 
+    override suspend fun findOverlapping(
+        start: Instant,
+        end: Instant,
+        excludeId: Long
+    ): List<ActivityEntry> = dao.findOverlapping(start, end, excludeId).map { it.toDomain() }
+
     override suspend fun insert(entry: ActivityEntry): Long = dao.insert(entry.toEntity())
 
     override suspend fun update(entry: ActivityEntry) = dao.update(entry.toEntity())

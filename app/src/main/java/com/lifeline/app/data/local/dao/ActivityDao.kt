@@ -28,6 +28,16 @@ interface ActivityDao {
     @Query("SELECT * FROM activity_entries WHERE id = :id LIMIT 1")
     suspend fun getById(id: Long): ActivityEntryEntity?
 
+    @Query(
+        "SELECT * FROM activity_entries WHERE id != :excludeId AND startTime < :end " +
+            "AND (endTime IS NULL OR endTime > :start) ORDER BY startTime ASC"
+    )
+    suspend fun findOverlapping(
+        start: Instant,
+        end: Instant,
+        excludeId: Long
+    ): List<ActivityEntryEntity>
+
     @Insert
     suspend fun insert(entity: ActivityEntryEntity): Long
 

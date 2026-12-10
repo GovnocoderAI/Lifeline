@@ -5,6 +5,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import com.lifeline.app.feature.entry.EntryEditorScreen
 import com.lifeline.app.feature.history.HistoryScreen
 import com.lifeline.app.feature.plans.PlansScreen
 import com.lifeline.app.feature.settings.SettingsScreen
@@ -21,10 +22,18 @@ fun LifelineNavHost(
         startDestination = TodayRoute,
         modifier = modifier
     ) {
-        composable<TodayRoute> { TodayScreen() }
+        composable<TodayRoute> {
+            TodayScreen(
+                onAddEntry = { navController.navigate(EntryEditorRoute()) },
+                onEditEntry = { entryId -> navController.navigate(EntryEditorRoute(entryId)) }
+            )
+        }
         composable<HistoryRoute> { HistoryScreen() }
         composable<StatsRoute> { StatsScreen() }
         composable<PlansRoute> { PlansScreen() }
         composable<SettingsRoute> { SettingsScreen() }
+        composable<EntryEditorRoute> {
+            EntryEditorScreen(onDone = { navController.popBackStack() })
+        }
     }
 }
