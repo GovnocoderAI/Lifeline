@@ -25,6 +25,8 @@ class GoalRepositoryImpl @Inject constructor(
     override fun observeForCategory(categoryId: Long): Flow<List<Goal>> =
         dao.observeForCategory(categoryId).map { entities -> entities.map { it.toDomain() } }
 
+    override suspend fun getById(id: Long): Goal? = dao.getById(id)?.toDomain()
+
     override suspend fun upsert(goal: Goal): Long = dao.upsert(goal.toEntity())
 
     override suspend fun setActive(

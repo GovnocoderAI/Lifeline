@@ -42,11 +42,11 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lifeline.app.R
 import com.lifeline.app.core.designsystem.category.icon
+import com.lifeline.app.core.designsystem.component.DateField
 import com.lifeline.app.core.designsystem.component.ScoreSelector
+import com.lifeline.app.core.designsystem.component.TimeField
 import com.lifeline.app.core.designsystem.theme.Spacing
 import com.lifeline.app.feature.entry.component.CategoryDetailsForm
-import com.lifeline.app.feature.entry.component.DateField
-import com.lifeline.app.feature.entry.component.TimeField
 import kotlinx.coroutines.flow.collectLatest
 
 @OptIn(ExperimentalMaterial3Api::class)

@@ -51,7 +51,16 @@ Living checklist for the Lifeline build. Update after every phase.
   - [x] Pure filter/group helpers with unit tests + month use-case test (25 total)
   - [x] Robolectric uses a plain `Application` (no real DB seeding during tests)
   - [x] Build green: `ktlintCheck assembleDebug testDebugUnitTest lintDebug`
-- [ ] **Phase 4 — Goals & Plans**
+- [x] **Phase 4 — Goals & Plans**
+  - [x] Goals tab: list with per-goal progress bars (bounded by current period)
+  - [x] Goal editor: category, metric (duration/count/sessions), target, period, active
+  - [x] Progress calculator (day/week/month) with unit tests
+  - [x] Planner tab: day navigation, adherence summary, planned item list
+  - [x] Plan editor: title, optional category/time, duration, checklist, recurrence
+  - [x] Recurring plans materialized over a horizon (daily/weekdays/weekly) + tests
+  - [x] Mark done / skip / delete and "convert plan to entry" (overlap-safe, linked)
+  - [x] New routes: goal editor + plan editor; bars hidden for non-top-level screens
+  - [x] Build green: `ktlintCheck assembleDebug testDebugUnitTest lintDebug`
 - [ ] **Phase 5 — Statistics** (charts, streaks, insights)
 - [ ] **Phase 6 — Reflection, reminders, settings, categories**
 - [ ] **Phase 7 — Export/import, demo data, onboarding, widget, localization**

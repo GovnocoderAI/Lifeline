@@ -18,6 +18,9 @@ interface GoalDao {
     @Query("SELECT * FROM goals WHERE categoryId = :categoryId ORDER BY createdAt DESC")
     fun observeForCategory(categoryId: Long): Flow<List<GoalEntity>>
 
+    @Query("SELECT * FROM goals WHERE id = :id LIMIT 1")
+    suspend fun getById(id: Long): GoalEntity?
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(entity: GoalEntity): Long
 

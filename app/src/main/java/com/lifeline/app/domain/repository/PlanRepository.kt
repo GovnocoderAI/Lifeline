@@ -13,6 +13,8 @@ interface PlanRepository {
         to: LocalDate
     ): Flow<List<PlannedItem>>
 
+    suspend fun getById(id: Long): PlannedItem?
+
     suspend fun upsert(item: PlannedItem): Long
 
     suspend fun updateStatus(

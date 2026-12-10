@@ -10,6 +10,8 @@ interface GoalRepository {
 
     fun observeForCategory(categoryId: Long): Flow<List<Goal>>
 
+    suspend fun getById(id: Long): Goal?
+
     suspend fun upsert(goal: Goal): Long
 
     suspend fun setActive(

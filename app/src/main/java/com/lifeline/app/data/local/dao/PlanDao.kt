@@ -23,6 +23,9 @@ interface PlanDao {
         to: LocalDate
     ): Flow<List<PlannedItemEntity>>
 
+    @Query("SELECT * FROM planned_items WHERE id = :id LIMIT 1")
+    suspend fun getById(id: Long): PlannedItemEntity?
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(entity: PlannedItemEntity): Long
 

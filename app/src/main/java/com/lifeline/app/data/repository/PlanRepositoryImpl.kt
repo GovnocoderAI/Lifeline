@@ -24,6 +24,8 @@ class PlanRepositoryImpl @Inject constructor(
         to: LocalDate
     ): Flow<List<PlannedItem>> = dao.observeBetween(from, to).map { entities -> entities.map { it.toDomain() } }
 
+    override suspend fun getById(id: Long): PlannedItem? = dao.getById(id)?.toDomain()
+
     override suspend fun upsert(item: PlannedItem): Long = dao.upsert(item.toEntity())
 
     override suspend fun updateStatus(

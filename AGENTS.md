@@ -136,6 +136,20 @@ Requirements: JDK 17+ (21 used here), Android SDK platform 35, build-tools 35.0.
 - Unit tests use a plain `Application` via `src/test/resources/robolectric.properties` so
   the real app's DB seeding does not run during Robolectric tests.
 
+## Goals & plans
+
+- Goals live in the Plans tab (Goals sub-tab). Progress is computed by the pure
+  `calculateGoalProgress` for the current day/week/month (DURATION = minutes,
+  COUNT = entries, SESSIONS = distinct days).
+- Planner is the second sub-tab: day navigation, an adherence summary, per-item status
+  (done / skipped / planned), checklists, and "convert to entry".
+- Recurring plans are materialized into concrete occurrences over a 30-day horizon by
+  `SavePlanItemUseCase` (`domain/logic/Recurrence.kt`), so each occurrence can be
+  completed independently. Editing only touches the selected occurrence.
+- Converting a plan to an entry goes through `ConvertPlanToEntryUseCase` (validates
+  overlap via `SaveEntryUseCase`) and links the created entry back to the plan
+  (`linkedEntryId`, status DONE).
+
 ## Key decisions
 
 - **Category-specific activity details** are persisted as a typed JSON payload
