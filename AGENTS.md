@@ -124,6 +124,18 @@ Requirements: JDK 17+ (21 used here), Android SDK platform 35, build-tools 35.0.
   the app scaffold hides its top/bottom bars there.
 - Plain UI formatting helpers live in `core/util` (clock, localized date, durations).
 
+## History
+
+- `HistoryViewModel` combines month navigation, the selected day, the category filter and
+  the search query with that month's entries (`ObserveMonthEntriesUseCase`).
+- Filtering/grouping is pure and unit-tested in `feature/history/HistoryFilter.kt`
+  (category, selected day, case-insensitive search over notes + tags; grouping by day with
+  duration totals).
+- `MonthCalendar` marks days that have entries. The day-grouped list reuses the shared
+  `ActivityEntryCard` / `SwipeToDeleteEntry` design-system components (also used by Today).
+- Unit tests use a plain `Application` via `src/test/resources/robolectric.properties` so
+  the real app's DB seeding does not run during Robolectric tests.
+
 ## Key decisions
 
 - **Category-specific activity details** are persisted as a typed JSON payload

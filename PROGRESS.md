@@ -42,7 +42,15 @@ Living checklist for the Lifeline build. Update after every phase.
   - [x] Editor route added; top/bottom bars hidden for non-top-level destinations
   - [x] Tests: start/stop, overlap, invalid range, valid persist (19 total)
   - [x] Build green: `ktlintCheck assembleDebug testDebugUnitTest lintDebug`
-- [ ] **Phase 3 — History** (calendar, day list, filters, search, edit/delete/undo)
+- [x] **Phase 3 — History**
+  - [x] Month calendar with entry dots, month navigation, today/selection states
+  - [x] Day-grouped list with per-day totals; tap a day to focus, "Whole month" clears
+  - [x] Category filter chips + case-insensitive search over notes and tags
+  - [x] Tap entry → edit; swipe-to-delete with Undo snackbar
+  - [x] Shared `ActivityEntryCard` / `SwipeToDeleteEntry` reused by Today and History
+  - [x] Pure filter/group helpers with unit tests + month use-case test (25 total)
+  - [x] Robolectric uses a plain `Application` (no real DB seeding during tests)
+  - [x] Build green: `ktlintCheck assembleDebug testDebugUnitTest lintDebug`
 - [ ] **Phase 4 — Goals & Plans**
 - [ ] **Phase 5 — Statistics** (charts, streaks, insights)
 - [ ] **Phase 6 — Reflection, reminders, settings, categories**

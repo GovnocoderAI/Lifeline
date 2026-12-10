@@ -28,7 +28,11 @@ fun LifelineNavHost(
                 onEditEntry = { entryId -> navController.navigate(EntryEditorRoute(entryId)) }
             )
         }
-        composable<HistoryRoute> { HistoryScreen() }
+        composable<HistoryRoute> {
+            HistoryScreen(
+                onEditEntry = { entryId -> navController.navigate(EntryEditorRoute(entryId)) }
+            )
+        }
         composable<StatsRoute> { StatsScreen() }
         composable<PlansRoute> { PlansScreen() }
         composable<SettingsRoute> { SettingsScreen() }

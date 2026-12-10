@@ -1,4 +1,4 @@
-package com.lifeline.app.feature.today.component
+package com.lifeline.app.core.designsystem.component
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -38,54 +38,11 @@ import com.lifeline.app.domain.model.ActivityEntry
 import com.lifeline.app.domain.model.Category
 import java.time.Duration
 
+/**
+ * A single activity row. Shared by the Today timeline and the History day list.
+ */
 @Composable
-fun SwipeToDeleteTimelineItem(
-    entry: ActivityEntry,
-    category: Category?,
-    onClick: () -> Unit,
-    onDelete: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    val dismissState = rememberSwipeToDismissBoxState(
-        confirmValueChange = { value ->
-            if (value != SwipeToDismissBoxValue.Settled) {
-                onDelete()
-                true
-            } else {
-                false
-            }
-        }
-    )
-    SwipeToDismissBox(
-        state = dismissState,
-        modifier = modifier,
-        enableDismissFromStartToEnd = false,
-        backgroundContent = { DeleteBackground() }
-    ) {
-        TimelineEntryCard(entry = entry, category = category, onClick = onClick)
-    }
-}
-
-@Composable
-private fun DeleteBackground() {
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .clip(MaterialTheme.shapes.medium)
-            .background(MaterialTheme.colorScheme.errorContainer)
-            .padding(horizontal = Spacing.lg),
-        contentAlignment = Alignment.CenterEnd
-    ) {
-        Icon(
-            imageVector = Icons.Filled.Delete,
-            contentDescription = stringResource(R.string.action_delete),
-            tint = MaterialTheme.colorScheme.onErrorContainer
-        )
-    }
-}
-
-@Composable
-fun TimelineEntryCard(
+fun ActivityEntryCard(
     entry: ActivityEntry,
     category: Category?,
     onClick: () -> Unit,
@@ -136,6 +93,55 @@ fun TimelineEntryCard(
                 }
             }
         }
+    }
+}
+
+/**
+ * Wraps [ActivityEntryCard] with a swipe-to-delete gesture and a red delete background.
+ */
+@Composable
+fun SwipeToDeleteEntry(
+    entry: ActivityEntry,
+    category: Category?,
+    onClick: () -> Unit,
+    onDelete: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val dismissState = rememberSwipeToDismissBoxState(
+        confirmValueChange = { value ->
+            if (value != SwipeToDismissBoxValue.Settled) {
+                onDelete()
+                true
+            } else {
+                false
+            }
+        }
+    )
+    SwipeToDismissBox(
+        state = dismissState,
+        modifier = modifier,
+        enableDismissFromStartToEnd = false,
+        backgroundContent = { DeleteBackground() }
+    ) {
+        ActivityEntryCard(entry = entry, category = category, onClick = onClick)
+    }
+}
+
+@Composable
+private fun DeleteBackground() {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .clip(MaterialTheme.shapes.medium)
+            .background(MaterialTheme.colorScheme.errorContainer)
+            .padding(horizontal = Spacing.lg),
+        contentAlignment = Alignment.CenterEnd
+    ) {
+        Icon(
+            imageVector = Icons.Filled.Delete,
+            contentDescription = stringResource(R.string.action_delete),
+            tint = MaterialTheme.colorScheme.onErrorContainer
+        )
     }
 }
 

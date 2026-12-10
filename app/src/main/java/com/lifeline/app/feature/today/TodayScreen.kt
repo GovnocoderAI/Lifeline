@@ -30,10 +30,10 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lifeline.app.R
+import com.lifeline.app.core.designsystem.component.SwipeToDeleteEntry
 import com.lifeline.app.core.designsystem.theme.Spacing
 import com.lifeline.app.feature.today.component.QuickStartSection
 import com.lifeline.app.feature.today.component.RunningActivityCard
-import com.lifeline.app.feature.today.component.SwipeToDeleteTimelineItem
 import kotlinx.coroutines.launch
 
 @Composable
@@ -115,7 +115,7 @@ fun TodayScreen(
             } else {
                 items(state.todayEntries, key = { it.id }) { entry ->
                     val category = state.categoryOf(entry)
-                    SwipeToDeleteTimelineItem(
+                    SwipeToDeleteEntry(
                         entry = entry,
                         category = category,
                         onClick = { onEditEntry(entry.id) },
