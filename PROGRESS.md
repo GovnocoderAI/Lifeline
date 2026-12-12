@@ -79,7 +79,13 @@ Living checklist for the Lifeline build. Update after every phase.
   - [x] Settings screen: appearance, reminders, categories and reflection entry points
   - [x] Next-occurrence unit tests (42 total)
   - [x] Build green: `ktlintCheck assembleDebug testDebugUnitTest lintDebug`
-- [ ] **Phase 7 — Export/import, demo data, onboarding, widget, localization**
+- [x] **Phase 7 — Export/import, demo data, onboarding, widget, localization**
+  - [x] JSON full backup export/import + CSV entries export via SAF
+  - [x] Load demo data + delete all data (user data cleared, categories kept)
+  - [x] 3-page onboarding gated by a DataStore flag
+  - [x] Glance home-screen widget (running activity + today's total)
+  - [x] English + Russian string resources
+  - [x] Build green: `ktlintCheck assembleDebug testDebugUnitTest lintDebug`
 - [ ] **Phase 8 — Polish** (animations, states, a11y, R8, icon)
 - [ ] **Phase 9 — Tests & CI**
 - [ ] **Phase 10 — GitHub release readiness**

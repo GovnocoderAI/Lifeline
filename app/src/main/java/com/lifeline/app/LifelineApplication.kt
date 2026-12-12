@@ -1,11 +1,13 @@
 package com.lifeline.app
 
 import android.app.Application
+import androidx.glance.appwidget.updateAll
 import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
 import com.lifeline.app.core.di.ApplicationScope
 import com.lifeline.app.data.reminder.ReminderScheduler
 import com.lifeline.app.data.seed.CategorySeeder
+import com.lifeline.app.data.widget.LifelineWidget
 import com.lifeline.app.domain.repository.SettingsRepository
 import dagger.hilt.android.HiltAndroidApp
 import javax.inject.Inject
@@ -42,6 +44,7 @@ class LifelineApplication : Application(), Configuration.Provider {
         applicationScope.launch {
             categorySeeder.seedDefaultsIfEmpty()
             reminderScheduler.sync(settingsRepository.observe().first())
+            LifelineWidget().updateAll(this@LifelineApplication)
         }
     }
 }

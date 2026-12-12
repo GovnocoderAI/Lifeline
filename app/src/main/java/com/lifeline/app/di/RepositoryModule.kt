@@ -1,5 +1,6 @@
 package com.lifeline.app.di
 
+import com.lifeline.app.data.backup.BackupRepositoryImpl
 import com.lifeline.app.data.repository.ActivityRepositoryImpl
 import com.lifeline.app.data.repository.CategoryRepositoryImpl
 import com.lifeline.app.data.repository.GoalRepositoryImpl
@@ -7,6 +8,7 @@ import com.lifeline.app.data.repository.PlanRepositoryImpl
 import com.lifeline.app.data.repository.ReflectionRepositoryImpl
 import com.lifeline.app.data.settings.SettingsRepositoryImpl
 import com.lifeline.app.domain.repository.ActivityRepository
+import com.lifeline.app.domain.repository.BackupRepository
 import com.lifeline.app.domain.repository.CategoryRepository
 import com.lifeline.app.domain.repository.GoalRepository
 import com.lifeline.app.domain.repository.PlanRepository
@@ -44,4 +46,8 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindSettingsRepository(impl: SettingsRepositoryImpl): SettingsRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindBackupRepository(impl: BackupRepositoryImpl): BackupRepository
 }

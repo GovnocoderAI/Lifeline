@@ -9,15 +9,20 @@ import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
 @HiltViewModel
 class RootViewModel @Inject constructor(
-    settingsRepository: SettingsRepository
+    private val settingsRepository: SettingsRepository
 ) : ViewModel() {
 
-    val settings: StateFlow<AppSettings> = settingsRepository.observe().stateIn(
+    val settings: StateFlow<AppSettings?> = settingsRepository.observe().stateIn(
         scope = viewModelScope,
         started = SharingStarted.Eagerly,
-        initialValue = AppSettings()
+        initialValue = null
     )
+
+    fun completeOnboarding() {
+        viewModelScope.launch { settingsRepository.setOnboardingCompleted(true) }
+    }
 }

@@ -23,6 +23,7 @@ class SettingsRepositoryImpl @Inject constructor(
 
     override fun observe(): Flow<AppSettings> = dataStore.data.map { preferences ->
         AppSettings(
+            onboardingCompleted = preferences[ONBOARDING_COMPLETED] ?: false,
             themeMode = preferences[THEME_MODE]
                 ?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() }
                 ?: ThemeMode.SYSTEM,
@@ -44,6 +45,10 @@ class SettingsRepositoryImpl @Inject constructor(
                 time = preferences[PLAN_TIME].toLocalTimeOr(LocalTime.of(8, 0))
             )
         )
+    }
+
+    override suspend fun setOnboardingCompleted(completed: Boolean) {
+        dataStore.edit { it[ONBOARDING_COMPLETED] = completed }
     }
 
     override suspend fun setThemeMode(mode: ThemeMode) {
@@ -87,6 +92,7 @@ class SettingsRepositoryImpl @Inject constructor(
         this?.let { runCatching { LocalTime.parse(it) }.getOrNull() } ?: fallback
 
     private companion object {
+        val ONBOARDING_COMPLETED = booleanPreferencesKey("onboarding_completed")
         val THEME_MODE = stringPreferencesKey("theme_mode")
         val DYNAMIC_COLOR = booleanPreferencesKey("dynamic_color")
         val FIRST_DAY_OF_WEEK = stringPreferencesKey("first_day_of_week")

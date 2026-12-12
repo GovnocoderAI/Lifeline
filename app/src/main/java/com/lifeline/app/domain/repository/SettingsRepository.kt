@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.Flow
 
 interface SettingsRepository {
     fun observe(): Flow<AppSettings>
+    suspend fun setOnboardingCompleted(completed: Boolean)
     suspend fun setThemeMode(mode: ThemeMode)
     suspend fun setDynamicColor(enabled: Boolean)
     suspend fun setFirstDayOfWeek(day: DayOfWeek)

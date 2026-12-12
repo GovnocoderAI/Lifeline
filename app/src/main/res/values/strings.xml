@@ -247,4 +247,40 @@
     <string name="reflection_to_improve_hint">One thing to adjust…</string>
     <string name="reflection_day_score">Day score</string>
     <string name="reflection_saved">Reflection saved</string>
+
+    <!-- Data -->
+    <string name="settings_data">Data</string>
+    <string name="settings_export_json">Export backup (JSON)</string>
+    <string name="settings_export_csv">Export entries (CSV)</string>
+    <string name="settings_import_json">Import backup</string>
+    <string name="settings_load_demo">Load demo data</string>
+    <string name="settings_delete_all">Delete all data</string>
+    <string name="settings_export_done">Export complete</string>
+    <string name="settings_import_done">Import complete</string>
+    <string name="settings_demo_loaded">Demo data loaded</string>
+    <string name="settings_data_cleared">Data deleted</string>
+    <string name="settings_error">Something went wrong</string>
+    <string name="settings_confirm_demo_title">Load demo data?</string>
+    <string name="settings_confirm_demo_message">This replaces your current entries, goals, plans and reflections.</string>
+    <string name="settings_confirm_delete_title">Delete all data?</string>
+    <string name="settings_confirm_delete_message">This removes all entries, goals, plans and reflections. Categories are kept.</string>
+    <string name="action_confirm">Confirm</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_title_1">Track your day</string>
+    <string name="onboarding_message_1">Log sleep, food, workouts and study with a single tap.</string>
+    <string name="onboarding_title_2">Set goals and plans</string>
+    <string name="onboarding_message_2">Plan your day, set goals and watch your progress grow.</string>
+    <string name="onboarding_title_3">Understand yourself</string>
+    <string name="onboarding_message_3">Charts, streaks and reflections help you improve over time.</string>
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_get_started">Get started</string>
+
+    <!-- Widget -->
+    <string name="widget_label">Lifeline today</string>
+    <string name="widget_name">Lifeline</string>
+    <string name="widget_no_timer">No active timer</string>
+    <string name="widget_running">Running: %1$s</string>
+    <string name="widget_today">Today: %1$s</string>
 </resources>

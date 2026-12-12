@@ -15,6 +15,7 @@ data class ReminderSetting(
 )
 
 data class AppSettings(
+    val onboardingCompleted: Boolean = false,
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val dynamicColor: Boolean = true,
     val firstDayOfWeek: DayOfWeek = DayOfWeek.MONDAY,

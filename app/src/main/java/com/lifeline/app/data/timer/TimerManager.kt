@@ -1,6 +1,8 @@
 package com.lifeline.app.data.timer
 
 import android.content.Context
+import androidx.glance.appwidget.updateAll
+import com.lifeline.app.data.widget.LifelineWidget
 import com.lifeline.app.domain.usecase.StartActivityUseCase
 import com.lifeline.app.domain.usecase.StopActivityUseCase
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -20,11 +22,13 @@ class TimerManager @Inject constructor(
     suspend fun start(categoryId: Long): Long {
         val id = startActivity(categoryId, Instant.now())
         TimerService.start(context)
+        LifelineWidget().updateAll(context)
         return id
     }
 
     suspend fun stop() {
         stopActivity(Instant.now())
         TimerService.stop(context)
+        LifelineWidget().updateAll(context)
     }
 }

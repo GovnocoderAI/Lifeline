@@ -176,6 +176,21 @@ Requirements: JDK 17+ (21 used here), Android SDK platform 35, build-tools 35.0.
 - Reflection: at most one per day, edited in `ReflectionScreen` and stored via
   `ReflectionRepository`.
 
+## Data transfer, onboarding & widget
+
+- Backup/import/demo data live in `data/backup/BackupRepositoryImpl` (uses `BackupDao` and
+  `LifelineDatabase.withTransaction`). The JSON backup includes categories, entries, goals,
+  planned items and reflections (versioned `BackupDto`); CSV export covers entries only.
+  Import replaces all data in a transaction. Demo data creates 14 days of entries plus
+  goals/plans/a reflection; "delete all data" clears user data but keeps categories.
+- Settings uses Storage Access Framework launchers (`CreateDocument` / `OpenDocument`); the
+  view model streams file contents through the content resolver.
+- Onboarding is a three-page pager shown until `onboardingCompleted` is set in DataStore.
+- Home-screen widget: `data/widget/LifelineWidget` (Glance) shows the running activity and
+  today's total. It is refreshed on app start and on timer start/stop, and reads data through
+  a Hilt `WidgetEntryPoint`.
+- Localization: English in `values/strings.xml`, Russian in `values-ru/strings.xml`.
+
 ## Key decisions
 
 - **Category-specific activity details** are persisted as a typed JSON payload
