@@ -93,7 +93,14 @@ Living checklist for the Lifeline build. Update after every phase.
   - [x] Categories empty state; loading/empty/error states verified across screens
   - [x] Adaptive vector app icon (with monochrome)
   - [x] Build green: `ktlintCheck assembleDebug testDebugUnitTest lintDebug` + `assembleRelease`
-- [ ] **Phase 9 — Tests & CI**
+- [x] **Phase 9 — Tests & CI**
+  - [x] In-memory repository fakes for JVM tests
+  - [x] Use-case tests: recurring plan expansion, plan→entry conversion (success / no category / overlap)
+  - [x] ViewModel tests: EntryEditor (save / overlap / invalid time), GoalEditor, Reflection
+  - [x] Compose UI tests (instrumented): ScoreSelector, EmptyState
+  - [x] CI workflow: ktlint + assemble + AndroidTest compile + unit tests + lint on push/PR
+  - [x] Release workflow: tagged `v*` builds the release APK and creates a GitHub Release
+  - [x] Tests: 54 total; build green
 - [ ] **Phase 10 — GitHub release readiness**
 
 ## Known issues

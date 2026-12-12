@@ -202,6 +202,20 @@ Requirements: JDK 17+ (21 used here), Android SDK platform 35, build-tools 35.0.
   across the main screens.
 - App icon is an adaptive vector (with monochrome) under `mipmap-anydpi-v26`.
 
+## Testing & CI
+
+- JVM tests use in-memory repository fakes (`src/test/.../testutil/Fakes.kt`) and a
+  `StandardTestDispatcher` for ViewModels; Room/Robolectric tests cover DAOs. Pure calculators
+  (goals, recurrence, statistics, next occurrence) are unit-tested.
+- Instrumented Compose UI tests live in `androidTest` (ScoreSelector, EmptyState). CI compiles
+  them with `assembleDebugAndroidTest` but does not run them (no emulator).
+- GitHub Actions:
+  - `ci.yml`: on push/PR → `ktlintCheck assembleDebug assembleDebugAndroidTest
+    testDebugUnitTest lintDebug`.
+  - `release.yml`: on tag `v*` → `assembleRelease`, uploads the APK and creates a GitHub
+    Release. Signing is optional via `KEYSTORE_BASE64` / `KEYSTORE_PASSWORD` / `KEY_ALIAS` /
+    `KEY_PASSWORD` secrets; without them the APK is unsigned.
+
 ## Key decisions
 
 - **Category-specific activity details** are persisted as a typed JSON payload
