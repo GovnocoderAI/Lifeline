@@ -216,6 +216,15 @@ Requirements: JDK 17+ (21 used here), Android SDK platform 35, build-tools 35.0.
     Release. Signing is optional via `KEYSTORE_BASE64` / `KEYSTORE_PASSWORD` / `KEY_ALIAS` /
     `KEY_PASSWORD` secrets; without them the APK is unsigned.
 
+## Docs & release
+
+- `README.md` covers features, tech stack, a Mermaid architecture diagram, build/test commands
+  and the roadmap. Keep it in sync with major changes.
+- `CHANGELOG.md` follows Keep a Changelog + SemVer; `LICENSE` is MIT.
+- `CONTRIBUTING.md` describes setup, style, tests and PR expectations.
+- Issue templates and a PR template live under `.github/`.
+- Screenshots belong in `docs/screenshots` (naming documented there).
+
 ## Key decisions
 
 - **Category-specific activity details** are persisted as a typed JSON payload

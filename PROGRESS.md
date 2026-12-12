@@ -101,7 +101,13 @@ Living checklist for the Lifeline build. Update after every phase.
   - [x] CI workflow: ktlint + assemble + AndroidTest compile + unit tests + lint on push/PR
   - [x] Release workflow: tagged `v*` builds the release APK and creates a GitHub Release
   - [x] Tests: 54 total; build green
-- [ ] **Phase 10 — GitHub release readiness**
+- [x] **Phase 10 — GitHub release readiness**
+  - [x] Professional README (badges, features, tech stack, Mermaid architecture, build/test, roadmap)
+  - [x] MIT LICENSE
+  - [x] CHANGELOG (Keep a Changelog) and CONTRIBUTING
+  - [x] Issue templates + pull request template
+  - [x] `docs/screenshots` placeholders documented
+  - [x] Build green
 
 ## Known issues
 
