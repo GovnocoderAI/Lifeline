@@ -269,4 +269,8 @@
     <string name="widget_no_timer">Нет активного таймера</string>
     <string name="widget_running">Идёт: %1$s</string>
     <string name="widget_today">Сегодня: %1$s</string>
+
+    <string name="action_more">Ещё</string>
+    <string name="categories_empty_title">Нет категорий</string>
+    <string name="categories_empty_message">Добавьте категорию, чтобы группировать активности.</string>
 </resources>

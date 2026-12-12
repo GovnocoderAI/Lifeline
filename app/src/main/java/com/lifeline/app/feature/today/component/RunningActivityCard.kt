@@ -1,5 +1,6 @@
 package com.lifeline.app.feature.today.component
 
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -52,7 +53,7 @@ fun RunningActivityCard(
     modifier: Modifier = Modifier
 ) {
     if (running == null) {
-        OutlinedCard(modifier = modifier.fillMaxWidth()) {
+        OutlinedCard(modifier = modifier.fillMaxWidth().animateContentSize()) {
             Row(
                 modifier = Modifier.padding(Spacing.md),
                 verticalAlignment = Alignment.CenterVertically
@@ -82,7 +83,7 @@ fun RunningActivityCard(
 
     val color = category?.let { Color(it.color) } ?: MaterialTheme.colorScheme.primary
     Card(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth().animateContentSize(),
         colors = CardDefaults.cardColors(containerColor = color.copy(alpha = 0.12f))
     ) {
         Column(

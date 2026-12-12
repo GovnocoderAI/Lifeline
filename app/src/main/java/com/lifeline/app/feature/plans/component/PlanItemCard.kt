@@ -109,7 +109,7 @@ fun PlanItemCard(
                 IconButton(onClick = { menuExpanded = true }) {
                     Icon(
                         imageVector = Icons.Filled.MoreVert,
-                        contentDescription = stringResource(status.labelRes())
+                        contentDescription = stringResource(R.string.action_more)
                     )
                 }
                 DropdownMenu(

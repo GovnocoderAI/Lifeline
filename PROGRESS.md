@@ -86,7 +86,13 @@ Living checklist for the Lifeline build. Update after every phase.
   - [x] Glance home-screen widget (running activity + today's total)
   - [x] English + Russian string resources
   - [x] Build green: `ktlintCheck assembleDebug testDebugUnitTest lintDebug`
-- [ ] **Phase 8 — Polish** (animations, states, a11y, R8, icon)
+- [x] **Phase 8 — Polish**
+  - [x] R8 + resource shrinking enabled; ProGuard rules for serialization; release APK ~3 MB
+  - [x] Accessibility: selectable score groups (48dp), calendar day descriptions, menu labels
+  - [x] Light animations (`animateContentSize`) and stable lazy-list keys
+  - [x] Categories empty state; loading/empty/error states verified across screens
+  - [x] Adaptive vector app icon (with monochrome)
+  - [x] Build green: `ktlintCheck assembleDebug testDebugUnitTest lintDebug` + `assembleRelease`
 - [ ] **Phase 9 — Tests & CI**
 - [ ] **Phase 10 — GitHub release readiness**
 

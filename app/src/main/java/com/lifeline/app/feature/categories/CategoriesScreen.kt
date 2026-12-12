@@ -18,10 +18,12 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.Card
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
@@ -42,6 +44,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lifeline.app.R
 import com.lifeline.app.core.designsystem.category.icon
+import com.lifeline.app.core.designsystem.component.EmptyState
 import com.lifeline.app.core.designsystem.theme.Spacing
 import com.lifeline.app.domain.model.Category
 
@@ -81,25 +84,49 @@ fun CategoriesScreen(
             )
         }
     ) { padding ->
-        LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(
-                start = Spacing.md,
-                end = Spacing.md,
-                top = padding.calculateTopPadding() + Spacing.sm,
-                bottom = padding.calculateBottomPadding() + 96.dp
-            ),
-            verticalArrangement = Arrangement.spacedBy(Spacing.sm)
-        ) {
-            items(state.categories, key = { it.id }) { category ->
-                CategoryRow(
-                    category = category,
-                    canMoveUp = state.categories.firstOrNull()?.id != category.id,
-                    canMoveDown = state.categories.lastOrNull()?.id != category.id,
-                    onClick = { onEditCategory(category.id) },
-                    onMoveUp = { viewModel.moveUp(category.id) },
-                    onMoveDown = { viewModel.moveDown(category.id) }
+        when {
+            state.isLoading -> {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(padding),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator()
+                }
+            }
+
+            state.categories.isEmpty() -> {
+                EmptyState(
+                    icon = Icons.AutoMirrored.Filled.List,
+                    title = stringResource(R.string.categories_empty_title),
+                    message = stringResource(R.string.categories_empty_message),
+                    modifier = Modifier.padding(padding)
                 )
+            }
+
+            else -> {
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(
+                        start = Spacing.md,
+                        end = Spacing.md,
+                        top = padding.calculateTopPadding() + Spacing.sm,
+                        bottom = padding.calculateBottomPadding() + 96.dp
+                    ),
+                    verticalArrangement = Arrangement.spacedBy(Spacing.sm)
+                ) {
+                    items(state.categories, key = { it.id }) { category ->
+                        CategoryRow(
+                            category = category,
+                            canMoveUp = state.categories.firstOrNull()?.id != category.id,
+                            canMoveDown = state.categories.lastOrNull()?.id != category.id,
+                            onClick = { onEditCategory(category.id) },
+                            onMoveUp = { viewModel.moveUp(category.id) },
+                            onMoveDown = { viewModel.moveDown(category.id) }
+                        )
+                    }
+                }
             }
         }
     }

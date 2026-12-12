@@ -191,6 +191,17 @@ Requirements: JDK 17+ (21 used here), Android SDK platform 35, build-tools 35.0.
   a Hilt `WidgetEntryPoint`.
 - Localization: English in `values/strings.xml`, Russian in `values-ru/strings.xml`.
 
+## Polish & release
+
+- Release builds enable R8 (`isMinifyEnabled` / `isShrinkResources`); `proguard-rules.pro` keeps
+  kotlinx.serialization serializers/companions and enum reflection used by navigation/backups.
+  The R8 release APK is ~3 MB versus ~21 MB for debug.
+- Accessibility: score selectors use `selectable`/`selectableGroup` with 48dp targets, calendar
+  days expose a full-date content description, and menu icons have descriptions.
+- Small motion (`animateContentSize`) and stable lazy-list keys; loading/empty/error states exist
+  across the main screens.
+- App icon is an adaptive vector (with monochrome) under `mipmap-anydpi-v26`.
+
 ## Key decisions
 
 - **Category-specific activity details** are persisted as a typed JSON payload

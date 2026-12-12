@@ -283,4 +283,8 @@
     <string name="widget_no_timer">No active timer</string>
     <string name="widget_running">Running: %1$s</string>
     <string name="widget_today">Today: %1$s</string>
+
+    <string name="action_more">More options</string>
+    <string name="categories_empty_title">No categories</string>
+    <string name="categories_empty_message">Add a category to group your activities.</string>
 </resources>

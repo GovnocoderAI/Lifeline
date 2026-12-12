@@ -27,10 +27,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.lifeline.app.R
 import com.lifeline.app.core.designsystem.theme.Spacing
+import com.lifeline.app.core.util.formatDate
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.YearMonth
@@ -153,6 +156,7 @@ private fun DayCell(
                     Modifier
                 }
             )
+            .semantics { contentDescription = date.formatDate() }
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
